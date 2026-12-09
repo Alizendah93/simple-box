@@ -1,5 +1,3 @@
-## 1.0.9
+## 1.0.11
 
-- Updated Flutter compatibility
-- Updated dependencies
-- Fixed deprecated APIs
+- Migrated to material_ui.

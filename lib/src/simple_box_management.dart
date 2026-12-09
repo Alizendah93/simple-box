@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_box/src/simple_box_state.dart';
 
 class SimpleBox<T extends SimpleBoxState> {
