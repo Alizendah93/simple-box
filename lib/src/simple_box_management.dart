@@ -19,8 +19,7 @@ import 'package:simple_box/src/simple_box_state.dart';
 /// }
 /// ```
 class SimpleBox<T extends SimpleBoxState> {
-  final StreamController<T> _streamController =
-  StreamController<T>.broadcast();
+  final StreamController<T> _streamController = StreamController<T>.broadcast();
 
   int _referenceCount = 0;
   bool _isDisposed = false;

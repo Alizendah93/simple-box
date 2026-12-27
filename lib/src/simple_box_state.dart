@@ -1,4 +1,3 @@
-
 /// Base class for all states managed by [SimpleBox].
 ///
 /// Extend this class to define custom states for your application.
