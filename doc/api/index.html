@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="simple_box API docs, for the Dart programming language.">
+  <title>simple_box - Dart API docs</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="static-assets/github.css?v1">
+  <link rel="stylesheet" href="static-assets/styles.css?v1">
+  <link rel="icon" href="static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="https://pub.dev/packages/simple_box">simple_box package</a></li>
+  </ol>
+  <div class="self-name">simple_box</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div id="dartdoc-main-content" class="main-content">
+      
+<section class="desc markdown">
+  <h1 id="-simplebox">📦 SimpleBox</h1>
+<p><a href="https://pub.dev/packages/simple_box"><img src="https://img.shields.io/pub/v/simple_box.svg" alt="pub package"></a></p>
+<p>A lightweight, intuitive state management solution for Flutter applications using streams with automatic reference counting. SimpleBox makes state management simple! 🚀</p>
+<h2 id="-features">✨ Features</h2>
+<ul>
+<li>🔄 Stream-based state management</li>
+<li>🧩 Simple API with minimal boilerplate</li>
+<li>🔌 Automatic reference counting and disposal</li>
+<li>🎯 Type-safe state updates</li>
+<li>🏗️ Pre-defined common states (Loading, Error, Success)</li>
+<li>🔄 Easily share state between multiple widgets</li>
+<li>📱 Perfect for small to medium-sized applications</li>
+</ul>
+<h2 id="-table-of-contents">📋 Table of Contents</h2>
+<ul>
+<li><a href="#-installation">Installation</a></li>
+<li><a href="#-basic-usage">Basic Usage</a></li>
+<li><a href="#-core-concepts">Core Concepts</a></li>
+<li><a href="#-advanced-usage">Advanced Usage</a></li>
+<li><a href="#-best-practices">Best Practices</a></li>
+</ul>
+<h2 id="-installation">📥 Installation</h2>
+<p>Add SimpleBox to your <code>pubspec.yaml</code> file:</p>
+<pre class="language-yaml"><code class="language-yaml">dependencies:
+  simple_box: 
+</code></pre>
+<p>Then run:</p>
+<pre class="language-bash"><code class="language-bash">flutter pub get
+</code></pre>
+<h2 id="-basic-usage">🚀 Basic Usage</h2>
+<h3 id="1-create-a-simplebox">1️⃣ Create a SimpleBox</h3>
+<p>Create a class that extends <code>SimpleBox</code> and define methods to update the state:</p>
+<pre class="language-dart"><code class="language-dart">import 'package:simple_box/simple_box.dart';
+
+class LoginBox extends SimpleBox&lt;SimpleBoxState&gt; {
+  void mockLogin() async {
+    // Send loading state to the UI
+    updateState(LoadingState());
+    
+    // Perform login operation
+    await Future.delayed(Duration(seconds: 2));
+    
+    // Send success state to the UI
+    updateState(SuccessState());
+  }
+  
+  void loginWithCredentials(String username, String password) async {
+    updateState(LoadingState());
+    
+    try {
+      // Your authentication logic here
+      await Future.delayed(Duration(seconds: 1));
+      
+      if (username == 'admin' &amp;&amp; password == 'password') {
+        updateState(SuccessState(data: {'user': username}));
+      } else {
+        updateState(ErrorState(message: 'Invalid credentials'));
+      }
+    } catch (e) {
+      updateState(ErrorState(message: e.toString()));
+    }
+  }
+}
+</code></pre>
+<h3 id="2-use-simpleboxwidget-in-your-ui">2️⃣ Use SimpleBoxWidget in your UI</h3>
+<p>Use the <code>SimpleBoxWidget</code> to connect your UI with the SimpleBox:</p>
+<pre class="language-dart"><code class="language-dart">import 'package:flutter/material.dart';
+import 'package:simple_box/simple_box.dart';
+
+class LoginScreen extends StatelessWidget {
+  // Create an instance of your SimpleBox
+  final LoginBox loginBox = LoginBox();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Login')),
+      body: SimpleBoxWidget&lt;SimpleBoxState&gt;(
+        simpleBox: loginBox,
+        listener: (state) {
+          // Handle state changes (show dialogs, navigate, etc.)
+          if (state is SuccessState) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Login successful!')),
+            );
+          } else if (state is ErrorState) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.message ?? 'An error occurred')),
+            );
+          }
+        },
+        builder: (state) {
+          return Padding(
+            padding: EdgeInsets.all(16.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('SimpleBox Login Example', 
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 32),
+                // Show loading indicator when in loading state
+                if (state is LoadingState)
+                  CircularProgressIndicator(),
+                SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () =&gt; loginBox.mockLogin(),
+                  child: Text(state is LoadingState ? 'Loading...' : 'Login'),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+</code></pre>
+<h2 id="-core-concepts">🧠 Core Concepts</h2>
+<h3 id="simpleboxstate">SimpleBoxState</h3>
+<p>The base class for all states in your application. SimpleBox comes with several pre-defined states:</p>
+<ul>
+<li><code>InitialState</code>: The default state when a SimpleBox is created</li>
+<li><code>LoadingState</code>: Indicates a loading operation</li>
+<li><code>ErrorState</code>: Represents an error with an optional message</li>
+<li><code>SuccessState</code>: Indicates a successful operation with optional data</li>
+<li><code>LoadingDialogState</code>, <code>ErrorDialogState</code>, <code>SuccessDialogState</code>: Specialized states for showing dialogs</li>
+<li><code>RebuildScreenState</code>: A utility state to force UI rebuilds</li>
+</ul>
+<p>You can create your own custom states by extending <code>SimpleBoxState</code>:</p>
+<pre class="language-dart"><code class="language-dart">class UserState extends SimpleBoxState {
+  final User user;
+  UserState(this.user);
+}
+</code></pre>
+<h3 id="simplebox">SimpleBox</h3>
+<p>The core class that manages state and provides methods to update it. It uses a broadcast stream to notify listeners of state changes and implements reference counting for automatic disposal.</p>
+<h3 id="simpleboxwidget">SimpleBoxWidget</h3>
+<p>A StatefulWidget that connects your UI to a SimpleBox. It:</p>
+<ul>
+<li>Automatically manages the SimpleBox's reference count</li>
+<li>Listens to state changes and rebuilds the UI</li>
+<li>Provides optional callbacks for state changes</li>
+</ul>
+<h2 id="-advanced-usage">🔄 Advanced Usage</h2>
+<h3 id="sharing-state-between-widgets">Sharing State Between Widgets</h3>
+<p>You can share a SimpleBox instance between multiple widgets to share state:</p>
+<pre class="language-dart"><code class="language-dart">// Create a singleton instance
+class CounterBox extends SimpleBox&lt;SimpleBoxState&gt; {
+  static final CounterBox _instance = CounterBox._internal();
+  factory CounterBox() =&gt; _instance;
+  CounterBox._internal();
+  
+  int _count = 0;
+  
+  void increment() {
+    _count++;
+    updateState(SuccessState(data: _count));
+  }
+}
+
+// Use the same instance in multiple widgets
+final counterBox = CounterBox();
+
+// Widget 1
+SimpleBoxWidget&lt;SimpleBoxState&gt;(
+  simpleBox: counterBox,
+  builder: (state) =&gt; Text('Count: ${state is SuccessState ? state.data : 0}'),
+)
+
+// Widget 2
+SimpleBoxWidget&lt;SimpleBoxState&gt;(
+  simpleBox: counterBox,
+  builder: (state) =&gt; ElevatedButton(
+    onPressed: () =&gt; counterBox.increment(),
+    child: Text('Increment'),
+  ),
+)
+</code></pre>
+<h3 id="custom-state-types">Custom State Types</h3>
+<p>Create specialized state classes for different screens or features:</p>
+<pre class="language-dart"><code class="language-dart">class AuthState extends SimpleBoxState {}
+
+class LoggedInState extends AuthState {
+  final User user;
+  LoggedInState(this.user);
+}
+
+class LoggedOutState extends AuthState {}
+
+class AuthBox extends SimpleBox&lt;AuthState&gt; {
+  void login(String username) {
+    updateState(LoggedInState(User(username)));
+  }
+  
+  void logout() {
+    updateState(LoggedOutState());
+  }
+}
+</code></pre>
+<h2 id="-best-practices">🛠️ Best Practices</h2>
+<h3 id="reference-counting">Reference Counting</h3>
+<p>SimpleBox uses reference counting to automatically dispose of resources when they're no longer needed:</p>
+<ul>
+<li>Each <code>SimpleBoxWidget</code> automatically increments the reference count when created</li>
+<li>When a <code>SimpleBoxWidget</code> is disposed, it decrements the reference count</li>
+<li>When the reference count reaches zero, the SimpleBox is disposed</li>
+</ul>
+<h3 id="avoid-memory-leaks">Avoid Memory Leaks</h3>
+<p>To prevent memory leaks:</p>
+<ul>
+<li>Don't keep unnecessary references to SimpleBox instances</li>
+<li>Let the reference counting system handle disposal</li>
+<li>If you manually add references with <code>addReference()</code>, ensure you call <code>removeReference()</code> when done</li>
+</ul>
+<h3 id="type-safety">Type Safety</h3>
+<p>Use generics to ensure type safety:</p>
+<pre class="language-dart"><code class="language-dart">class CounterBox extends SimpleBox&lt;CounterState&gt; {
+  void increment() {
+    if (currentState is CounterState) {
+      final current = currentState as CounterState;
+      updateState(CounterState(current.count + 1));
+    }
+  }
+}
+</code></pre>
+<h2 id="-license">📄 License</h2>
+<p>This project is licensed under the MIT License - see the LICENSE file for details.</p>
+<hr>
+<h2 id="-contributing">🤝 Contributing</h2>
+<p>Contributions, issues, and feature requests are welcome! Feel free to check the <a href="https://github.com/Alizendah93/simple-box/issues">issues page</a>.</p>
+<h2 id="-support">💖 Support</h2>
+<p>If you find this package helpful, please give it a star on <a href="https://github.com/Alizendah93/simple-box">GitHub</a>!</p>
+</section>
+
+
+      <section class="summary">
+          <h2>Libraries</h2>
+        <dl>
+          <dt id="simple_box">
+  <span class="name"><a href="simple_box/">simple_box</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+        </dl>
+      </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="https://pub.dev/packages/simple_box">simple_box package</a></li>
+</ol>
+
+    <h5 class="hidden-xs"><span class="package-name">simple_box</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="simple_box/">simple_box</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div>
+</main>
+<footer>
+  <span class="no-break">
+    simple_box
+      1.0.12
+  </span>
+  
+</footer>
+
+
+<script src="static-assets/highlight.pack.js?v1"></script>
+<script src="static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

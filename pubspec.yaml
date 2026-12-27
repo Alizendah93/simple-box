@@ -1,6 +1,6 @@
 name: simple_box
 description: A simple state management solution that uses streams.
-version: 1.0.11
+version: 1.0.12
 repository: https://github.com/Alizendah93/simple-box.git
 homepage: https://pub.dev/packages/simple_box
 
@@ -11,7 +11,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  material_ui:
+  material_ui: ^1.14.0
 
 dev_dependencies:
   lints:

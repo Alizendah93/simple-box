@@ -17,22 +17,21 @@ class LoginScreen extends StatelessWidget {
           listener: (SimpleBoxState state) {
             // Do Anything here like dialogs ,routing...
           },
-          builder:
-              (SimpleBoxState state) => SafeArea(
-                child: Column(
-                  children: [
-                    Text('Simple Box Example !'),
-                    if (state is LoadingState)
-                      Center(child: CircularProgressIndicator()),
-                    ElevatedButton(
-                      onPressed: () => loginBox.mockLogin(),
-                      child: Text(
-                        state is LoadingState ? 'Loading...' : 'Mock Login',
-                      ),
-                    ),
-                  ],
+          builder: (SimpleBoxState state) => SafeArea(
+            child: Column(
+              children: [
+                Text('Simple Box Example !'),
+                if (state is LoadingState)
+                  Center(child: CircularProgressIndicator()),
+                ElevatedButton(
+                  onPressed: () => loginBox.mockLogin(),
+                  child: Text(
+                    state is LoadingState ? 'Loading...' : 'Mock Login',
+                  ),
                 ),
-              ),
+              ],
+            ),
+          ),
           simpleBox: loginBox,
         ),
       ),

@@ -1,3 +1,4 @@
-## 1.0.11
+## 1.0.12
 
-- Migrated to material_ui.
+* Added Dartdoc documentation to public API.
+* Improved API documentation coverage.
